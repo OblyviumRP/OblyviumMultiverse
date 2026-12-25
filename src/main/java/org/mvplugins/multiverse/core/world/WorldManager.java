@@ -1007,8 +1007,10 @@ public final class WorldManager {
             Logging.fine("Bukkit created world: " + world.getName());
             return world;
         }).onFailure(exception -> {
-            Logging.severe("Failed to create bukkit world: " + worldCreator.name());
-            exception.printStackTrace();
+            Logging.severe("Failed to create bukkit world %s: %s", worldCreator.name(), exception.getMessage());
+            if (!(exception instanceof UnsupportedOperationException)) {
+                exception.printStackTrace();
+            }
         }).andFinally(() -> {
             this.loadTracker.remove(worldCreator.name());
         }).fold(throwable -> Attempt.failure(WorldCreatorFailureReason.BUKKIT_CREATION_FAILED,
